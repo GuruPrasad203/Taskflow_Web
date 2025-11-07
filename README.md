@@ -2,6 +2,9 @@
 
 A full-stack todo list application built with Node.js, Express, MongoDB, and Bootstrap.
 
+<img width="1896" height="741" alt="image" src="https://github.com/user-attachments/assets/e8edc40c-6998-43fb-8ccd-b6ce8c01d53d" />
+
+
 ## Features
 
 - ✨ Add, edit, and delete tasks
@@ -107,6 +110,4 @@ All endpoints require a `userId` parameter (query string or `x-user-id` header).
 
 Currently uses a simple `userId` parameter for user scoping. The default demo user is `"demo-user"`. Replace with real authentication (JWT, sessions, etc.) in production.
 
-## License
 
-ISC
