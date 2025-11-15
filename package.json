@@ -12,10 +12,15 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "express": "^4.18.2",
-    "mongoose": "^8.0.3",
+    "ajv": "^8.12.0",
+    "ajv-formats": "^3.0.1",
+    "chrono-node": "^2.6.3",
+    "cors": "^2.8.5",
     "dotenv": "^16.3.1",
-    "cors": "^2.8.5"
+    "express": "^4.18.2",
+    "groq-sdk": "^0.5.2",
+    "luxon": "^3.4.4",
+    "mongoose": "^8.0.3"
   },
   "devDependencies": {
     "nodemon": "^3.0.2"

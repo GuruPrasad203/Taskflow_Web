@@ -10,12 +10,12 @@
     >
     <link rel="stylesheet" href="todos.css">
 </head>
-<body class="bg-light">
+<body>
     <!-- Header -->
     <header class="main-header">
         <div class="header-content">
             <div class="logo">
-                <img src="task-management-icon.gif" alt="TaskFlow" style="width: 32px; height: 32px; object-fit: contain;">
+                <img src="task-management-icon.gif" alt="TaskFlow">
                 <span class="logo-text">TaskFlow</span>
             </div>
             <nav class="nav-links">
@@ -24,14 +24,18 @@
                 <a href="/todos.html" class="nav-link active">My Tasks</a>
             </nav>
             <div class="user-section" id="userSection">
-                <button class="notification-btn" id="notificationBtn" title="Notifications" style="background: none; border: none; cursor: pointer; margin-right: 12px;">
-                    <img src="notification-bell-icon.gif" alt="Notifications" style="width: 24px; height: 24px; object-fit: contain;">
+                <button class="notification-btn" id="notificationBtn" title="Notifications">
+                    <img src="notification-bell-icon.gif" alt="Notifications">
                 </button>
-                <span class="welcome-text">Welcome back, <span id="userName">User</span></span>
+                <div class="welcome-container">
+                    <span class="welcome-text">Welcome back,</span>
+                    <span class="user-name" id="userName">User</span>
+                </div>
                 <button class="logout-btn" id="logoutBtn" title="Logout">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
                     </svg>
+                    <span>Logout</span>
                 </button>
             </div>
             <div class="auth-section" id="authSection" style="display: none;">

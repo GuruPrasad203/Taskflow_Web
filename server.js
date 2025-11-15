@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import cors from "cors";
 import path from "path";
 import tasksRouter from "./routes/tasks.js";
+import classifyRouter from "./routes/classify.js";
 import { fileURLToPath } from "url";
 
 dotenv.config();
@@ -20,6 +21,7 @@ app.use(express.static(path.join(__dirname, "public")));
 
 // API
 app.use("/api/tasks", tasksRouter);
+app.use("/api/classify", classifyRouter);
 
 // Health
 app.get("/health", (_req, res) => res.json({ ok: true }));

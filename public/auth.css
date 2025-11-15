@@ -6,7 +6,7 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background: linear-gradient(135deg, #000957 0%, #344CB7 100%);
+    background: linear-gradient(135deg, #060771 0%, #0a0a8a 100%);
     min-height: 100vh;
     color: #333;
 }
@@ -23,6 +23,10 @@ body {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
+.main-header {
+    width: 100%;
+}
+
 .header-content {
     max-width: 1200px;
     margin: 0 auto;
@@ -31,26 +35,48 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 2rem;
+    height: 100%;
+    width: 100%;
+    position: relative;
 }
 
 .logo {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    color: #344CB7;
+    color: #060771;
     font-size: 1.5rem;
     font-weight: 700;
     text-decoration: none;
+    flex-shrink: 0;
+    order: 1;
+}
+
+.logo img {
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(6, 7, 113, 0.3));
+    transition: all 0.3s ease;
+}
+
+.logo:hover img {
+    transform: scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 4px 8px rgba(6, 7, 113, 0.4));
 }
 
 .logo svg {
-    color: #344CB7;
+    color: #060771;
 }
 
 .nav-links {
     display: flex;
     gap: 2rem;
     align-items: center;
+    justify-content: center;
+    flex: 1;
+    order: 2;
 }
 
 .nav-link {
@@ -59,14 +85,22 @@ body {
     font-weight: 500;
     transition: color 0.2s;
     padding: 0.5rem 0;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
 }
 
 .nav-link:hover {
-    color: #344CB7;
+    color: #060771;
 }
 
 .nav-link.active {
-    color: #344CB7;
+    color: #060771;
+}
+
+.header-spacer {
+    flex-shrink: 0;
+    width: 0;
 }
 
 /* Auth Container */
@@ -108,12 +142,12 @@ body {
 }
 
 .tab-btn:hover {
-    color: #344CB7;
+    color: #060771;
     background: rgba(52, 76, 183, 0.05);
 }
 
 .tab-btn.active {
-    color: #344CB7;
+    color: #060771;
     background: #ffffff;
 }
 
@@ -124,7 +158,7 @@ body {
     left: 0;
     right: 0;
     height: 3px;
-    background: #344CB7;
+    background: #060771;
 }
 
 /* Auth Forms */
@@ -197,7 +231,7 @@ body {
 
 .form-group input:focus {
     outline: none;
-    border-color: #344CB7;
+    border-color: #060771;
     box-shadow: 0 0 0 3px rgba(52, 76, 183, 0.1);
 }
 
@@ -230,7 +264,7 @@ body {
 }
 
 .password-toggle:hover {
-    color: #344CB7;
+    color: #060771;
 }
 
 .form-hint {
@@ -259,11 +293,11 @@ body {
     width: 18px;
     height: 18px;
     cursor: pointer;
-    accent-color: #344CB7;
+    accent-color: #060771;
 }
 
 .checkbox-label a {
-    color: #344CB7;
+    color: #060771;
     text-decoration: none;
 }
 
@@ -272,7 +306,7 @@ body {
 }
 
 .forgot-password {
-    color: #344CB7;
+    color: #060771;
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
@@ -280,12 +314,12 @@ body {
 }
 
 .forgot-password:hover {
-    color: #577BC1;
+    color: #FF6C0C;
     text-decoration: underline;
 }
 
 .btn-submit {
-    background: linear-gradient(135deg, #344CB7 0%, #577BC1 100%);
+    background: linear-gradient(135deg, #060771 0%, #0a0a8a 100%);
     color: #ffffff;
     border: none;
     padding: 1rem 2rem;
@@ -346,9 +380,9 @@ body {
 }
 
 .btn-social:hover {
-    border-color: #344CB7;
+    border-color: #060771;
     background: #f9fafb;
-    color: #344CB7;
+    color: #060771;
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }

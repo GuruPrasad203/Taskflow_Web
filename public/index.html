@@ -11,7 +11,7 @@
     <header class="main-header">
         <div class="header-content">
             <div class="logo">
-                <img src="home-icon.gif" alt="TaskFlow" style="width: 32px; height: 32px; object-fit: contain;">
+                <img src="task-management-icon.gif" alt="TaskFlow">
                 <span class="logo-text">TaskFlow</span>
             </div>
             <nav class="nav-links">
@@ -20,11 +20,15 @@
                 <a href="/todos.html" class="nav-link" id="todosLink" style="display: none;">My Tasks</a>
             </nav>
             <div class="user-section" id="userSection">
-                <span class="welcome-text">Welcome back, <span id="userName">User</span></span>
+                <div class="welcome-container">
+                    <span class="welcome-text">Welcome back,</span>
+                    <span class="user-name" id="userName">User</span>
+                </div>
                 <button class="logout-btn" id="logoutBtn" title="Logout">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
                     </svg>
+                    <span>Logout</span>
                 </button>
             </div>
             <div class="auth-section" id="authSection" style="display: none;">
@@ -56,7 +60,7 @@
     <!-- Search Section -->
     <section class="search-section">
         <div class="search-container">
-            <img src="search-gif.gif" alt="Search" class="search-icon" style="width: 24px; height: 24px; object-fit: contain;">
+            <img src="search-gif.gif" alt="Search" class="search-icon">
             <input 
                 type="text" 
                 class="search-input" 
