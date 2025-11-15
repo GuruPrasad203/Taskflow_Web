@@ -143,11 +143,14 @@ document.addEventListener('DOMContentLoaded', () => {
         // For now, simulate login success
         showMessage('Login successful! Redirecting...', 'success');
         
+        const derivedUserId = email.split('@')[0].toLowerCase().replace(/[^a-z0-9]/g, '-');
+
         // Store user info in localStorage
         localStorage.setItem('userName', email.split('@')[0]);
-        localStorage.setItem('userId', email.split('@')[0].toLowerCase().replace(/[^a-z0-9]/g, '-'));
+        localStorage.setItem('userId', derivedUserId);
         localStorage.setItem('isLoggedIn', 'true');
         localStorage.setItem('rememberMe', rememberMe ? 'true' : 'false');
+        updateLoginStreak(derivedUserId);
 
         // Simulate API delay
         await new Promise(resolve => setTimeout(resolve, 1500));
@@ -161,10 +164,13 @@ document.addEventListener('DOMContentLoaded', () => {
         // For now, simulate signup success
         showMessage('Account created successfully! Redirecting...', 'success');
         
+        const derivedUserId = email.split('@')[0].toLowerCase().replace(/[^a-z0-9]/g, '-');
+
         // Store user info in localStorage
         localStorage.setItem('userName', name);
-        localStorage.setItem('userId', email.split('@')[0].toLowerCase().replace(/[^a-z0-9]/g, '-'));
+        localStorage.setItem('userId', derivedUserId);
         localStorage.setItem('isLoggedIn', 'true');
+        updateLoginStreak(derivedUserId);
 
         // Simulate API delay
         await new Promise(resolve => setTimeout(resolve, 1500));
@@ -211,5 +217,45 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         showMessage('Password reset functionality will be implemented soon', 'error');
     });
+
+    function updateLoginStreak(userId) {
+        if (!userId) return;
+        const key = `loginStreak:${userId}`;
+        const today = new Date();
+        const todayKey = today.toISOString().split('T')[0];
+        const stored = JSON.parse(localStorage.getItem(key) || '{}');
+        let { count = 0, lastDate = null, best = 0 } = stored;
+
+        if (!lastDate) {
+            count = 1;
+        } else {
+            const diff = calculateDayDifference(lastDate, todayKey);
+            if (diff === 0) {
+                // already counted today, keep count
+            } else if (diff === 1) {
+                count += 1;
+            } else if (diff > 1) {
+                count = 1;
+            }
+        }
+
+        best = Math.max(best || 0, count);
+
+        const payload = { count, lastDate: todayKey, best };
+        localStorage.setItem(key, JSON.stringify(payload));
+        localStorage.setItem('activeLoginStreak', String(count));
+        localStorage.setItem('bestLoginStreak', String(best));
+    }
+
+    function calculateDayDifference(previous, current) {
+        const prevTime = dateKeyToUTC(previous);
+        const currentTime = dateKeyToUTC(current);
+        return Math.floor((currentTime - prevTime) / (1000 * 60 * 60 * 24));
+    }
+
+    function dateKeyToUTC(dateKey) {
+        const [year, month, day] = dateKey.split('-').map(Number);
+        return Date.UTC(year, month - 1, day);
+    }
 });
 

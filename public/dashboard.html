@@ -11,7 +11,7 @@
     <header class="main-header">
         <div class="header-content">
             <div class="logo">
-                <img src="task-management-icon.gif" alt="TaskFlow" style="width: 32px; height: 32px; object-fit: contain;">
+                <img src="task-management-icon.gif" alt="TaskFlow">
                 <span class="logo-text">TaskFlow</span>
             </div>
             <nav class="nav-links">
@@ -20,14 +20,18 @@
                 <a href="/todos.html" class="nav-link">My Tasks</a>
             </nav>
             <div class="user-section" id="userSection">
-                <button class="notification-btn" id="notificationBtn" title="Notifications" style="background: none; border: none; cursor: pointer; margin-right: 12px;">
-                    <img src="notification-bell-icon.gif" alt="Notifications" style="width: 24px; height: 24px; object-fit: contain;">
+                <button class="notification-btn" id="notificationBtn" title="Notifications">
+                    <img src="notification-bell-icon.gif" alt="Notifications">
                 </button>
-                <span class="welcome-text">Welcome back, <span id="userName">User</span></span>
+                <div class="welcome-container">
+                    <span class="welcome-text">Welcome back,</span>
+                    <span class="user-name" id="userName">User</span>
+                </div>
                 <button class="logout-btn" id="logoutBtn" title="Logout">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
                     </svg>
+                    <span>Logout</span>
                 </button>
             </div>
         </div>
@@ -43,7 +47,7 @@
         <!-- Stats Cards -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon" style="background: linear-gradient(135deg, #344CB7 0%, #577BC1 100%);">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #060771 0%, #0a0a8a 100%);">
                     <img src="task-management-icon.gif" alt="Total Tasks" style="width:24px;height:24px;object-fit:contain;">
                 </div>
                 <div class="stat-content">
@@ -53,7 +57,7 @@
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon" style="background: linear-gradient(135deg, #FFEB00 0%, #FFD700 100%);">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #FF6C0C 0%, #ff8533 100%);">
                     <img src="clock-icon.gif" alt="Clock icon" style="width:24px;height:24px;object-fit:contain;">
                 </div>
                 <div class="stat-content">
@@ -63,7 +67,7 @@
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #FFE08F 0%, #ffd966 100%);">
                     <img src="check-icon.gif" alt="Completed" style="width:24px;height:24px;object-fit:contain;">
                 </div>
                 <div class="stat-content">
@@ -73,7 +77,7 @@
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #BF1A1A 0%, #d42a2a 100%);">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="10" />
                         <line x1="12" y1="6" x2="12" y2="12" />
@@ -83,6 +87,56 @@
                 <div class="stat-content">
                     <h3 id="highPriorityTasks">0</h3>
                     <p>High Priority</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #FACC15 0%, #FB923C 100%);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 3a7 7 0 00-5 11.9L12 21l5-6.1A7 7 0 0012 3z" />
+                        <circle cx="12" cy="12" r="2.5" />
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <h3 id="loginStreakCount">0</h3>
+                    <p>Day Streak</p>
+                    <span class="streak-best" id="loginStreakBest">Best 0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Productivity Insights -->
+        <div class="insights-grid">
+            <div class="insight-card productivity-score">
+                <div class="insight-icon">📊</div>
+                <div class="insight-content">
+                    <h3>Productivity Score</h3>
+                    <div class="insight-value" id="productivityScore">0</div>
+                    <p class="insight-label">out of 100</p>
+                </div>
+            </div>
+            <div class="insight-card focus-meter">
+                <div class="insight-icon">🎯</div>
+                <div class="insight-content">
+                    <h3>Focus Meter</h3>
+                    <div class="insight-value" id="focusMeter">0</div>
+                    <p class="insight-label">high priority tasks</p>
+                </div>
+            </div>
+            <div class="insight-card prediction">
+                <div class="insight-icon">⏰</div>
+                <div class="insight-content">
+                    <h3>Estimated Finish</h3>
+                    <div class="insight-value-small" id="estimatedFinish">--:--</div>
+                    <p class="insight-label">today</p>
+                </div>
+            </div>
+            <div class="insight-card trend">
+                <div class="insight-icon">📈</div>
+                <div class="insight-content">
+                    <h3>Trend</h3>
+                    <div class="insight-value-small trend-value" id="trendValue">+0%</div>
+                    <p class="insight-label">vs last week</p>
                 </div>
             </div>
         </div>
@@ -134,6 +188,41 @@
                 </div>
             </div>
 
+            <!-- AI Task Classifier -->
+            <div class="dashboard-card ai-classifier-card">
+                <div class="card-header">
+                    <h2>AI Task Classifier</h2>
+                </div>
+                <div class="card-content">
+                    <form id="classifierForm" class="classifier-form">
+                        <label for="classifierInput" class="classifier-label">Describe your task</label>
+                        <textarea
+                            id="classifierInput"
+                            class="classifier-input"
+                            rows="3"
+                            placeholder="e.g., Follow up with Alex about Q4 budget tomorrow morning, need 45 minutes"
+                            aria-label="Task description for AI classifier"
+                        ></textarea>
+                        <label for="classifierPromptInput" class="classifier-label">Custom prompt (optional)</label>
+                        <input
+                            type="text"
+                            id="classifierPromptInput"
+                            class="classifier-input classifier-prompt-input"
+                            placeholder="Add extra instructions for the AI (e.g., Focus on deadlines first)"
+                            aria-label="Custom prompt instructions"
+                        />
+                        <p class="classifier-hint">Leave blank to use the default smart prompt. Anything you type here will prepend the AI instructions.</p>
+                        <div class="classifier-actions">
+                            <button type="submit" class="action-btn solid">Parse Task</button>
+                            <span id="classifierStatus" class="classifier-status" role="status" aria-live="polite"></span>
+                        </div>
+                    </form>
+                    <div id="classifierResult" class="classifier-result hidden">
+                        <div class="classifier-placeholder">Parsed task details will appear here.</div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Task Distribution -->
             <div class="dashboard-card">
                 <div class="card-header">
@@ -141,23 +230,27 @@
                 </div>
                 <div class="card-content">
                     <div class="distribution-chart">
+                        <!-- Chart.js doughnut (will be initialized dynamically) -->
+                        <div style="max-width:420px;margin:0 auto 1rem;">
+                            <canvas id="distributionChart" class="distribution-canvas" aria-label="Task distribution chart" role="img"></canvas>
+                        </div>
                         <div class="chart-item">
                             <div class="chart-label">
-                                <span class="chart-color" style="background: #344CB7;"></span>
+                                <span class="chart-color" style="background: #FF6C0C;"></span>
                                 <span>Active</span>
                             </div>
                             <div class="chart-bar">
-                                <div class="chart-fill" id="activeFill" style="background: #344CB7; width: 0%;"></div>
+                                <div class="chart-fill" id="activeFill" style="background: #FF6C0C; width: 0%;"></div>
                             </div>
                             <span class="chart-value" id="activePercent">0%</span>
                         </div>
                         <div class="chart-item">
                             <div class="chart-label">
-                                <span class="chart-color" style="background: #10b981;"></span>
+                                <span class="chart-color" style="background: #FFE08F;"></span>
                                 <span>Completed</span>
                             </div>
                             <div class="chart-bar">
-                                <div class="chart-fill" id="completedFill" style="background: #10b981; width: 0%;"></div>
+                                <div class="chart-fill" id="completedFill" style="background: #FFE08F; width: 0%;"></div>
                             </div>
                             <span class="chart-value" id="completedPercent">0%</span>
                         </div>

@@ -1,10 +1,17 @@
+/* Body background with color scheme */
+body {
+    background: #f8f9fa;
+    min-height: 100vh;
+}
+
 /* Header styles matching homepage */
 .main-header {
-    background: #ffffff;
-    border-bottom: 1px solid #e5e7eb;
+    background: linear-gradient(135deg, #060771 0%, #0a0a8a 100%);
+    border-bottom: 2px solid rgba(255, 224, 143, 0.2);
     padding: 1rem 0;
     margin-bottom: 2rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 8px rgba(6, 7, 113, 0.2);
+    width: 100%;
 }
 
 .header-content {
@@ -15,76 +22,191 @@
     align-items: center;
     justify-content: space-between;
     gap: 2rem;
+    height: 100%;
+    width: 100%;
+    position: relative;
 }
 
 .logo {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    color: #344CB7;
+    color: #ffffff;
     font-size: 1.5rem;
     font-weight: 700;
     text-decoration: none;
+    flex-shrink: 0;
+    order: 1;
+}
+
+.logo img {
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)) brightness(0) invert(1);
+    transition: all 0.3s ease;
+}
+
+.logo:hover img {
+    transform: scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 4px 8px rgba(255, 224, 143, 0.4)) brightness(0) invert(1);
 }
 
 .logo svg {
-    color: #344CB7;
+    color: #ffffff;
 }
 
 .nav-links {
     display: flex;
     gap: 2rem;
     align-items: center;
+    justify-content: center;
+    flex: 1;
+    order: 2;
 }
 
 .nav-link {
-    color: #374151;
+    color: rgba(255, 255, 255, 0.9);
     text-decoration: none;
     font-weight: 500;
-    transition: color 0.2s;
+    transition: all 0.2s;
     padding: 0.5rem 0;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
 }
 
 .nav-link:hover {
-    color: #344CB7;
+    color: #FFE08F;
+    transform: translateY(-1px);
 }
 
 .nav-link.active {
-    color: #344CB7;
+    color: #FFE08F;
+    font-weight: 600;
+    border-bottom: 2px solid #FFE08F;
+    padding-bottom: 0.3rem;
 }
 
 .user-section {
     display: flex;
     align-items: center;
     gap: 1rem;
+    flex-shrink: 0;
+    order: 3;
+    margin-left: auto;
+}
+
+.auth-section {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.notification-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-right: 12px;
+}
+
+.notification-btn {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.notification-btn:hover {
+    transform: scale(1.1);
+}
+
+.notification-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: rgba(6, 7, 113, 0.1);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.notification-btn:hover::after {
+    width: 150%;
+    height: 150%;
+    opacity: 1;
+}
+
+.notification-btn img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)) brightness(0) invert(1);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.notification-btn:hover img {
+    transform: scale(1.1);
+    filter: drop-shadow(0 4px 8px rgba(255, 224, 143, 0.4)) brightness(0) invert(1);
+}
+
+.welcome-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.125rem;
 }
 
 .welcome-text {
-    color: #6b7280;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.875rem;
+    line-height: 1.2;
+}
+
+.user-name {
+    color: #ffffff;
+    font-weight: 600;
     font-size: 0.9rem;
+    line-height: 1.2;
 }
 
 #userName {
-    color: #374151;
+    color: #ffffff;
     font-weight: 600;
 }
 
 .logout-btn {
-    background: none;
-    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     cursor: pointer;
-    color: #6b7280;
-    padding: 0.5rem;
+    color: #ffffff;
+    padding: 0.5rem 0.75rem;
     border-radius: 8px;
     transition: all 0.2s;
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
 }
 
 .logout-btn:hover {
-    background: #f3f4f6;
-    color: #374151;
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 224, 143, 0.5);
+    color: #FFE08F;
+    transform: translateY(-1px);
 }
 
 /* Task row styles */
