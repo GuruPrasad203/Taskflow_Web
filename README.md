@@ -2,8 +2,7 @@
 
 A full-stack todo list application built with Node.js, Express, MongoDB, and Bootstrap.
 
-<img width="1896" height="741" alt="image" src="https://github.com/user-attachments/assets/e8edc40c-6998-43fb-8ccd-b6ce8c01d53d" />
-
+<img width="1193" height="530" alt="image" src="https://github.com/user-attachments/assets/f5a1958f-f96b-4dca-adb5-9816aaca5c00" />
 
 ## Features
 
